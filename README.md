@@ -58,9 +58,9 @@ csi-vit-chennai-home-expanded/
     │   ├── content-pages.css
     │   ├── motion.css
     │   ├── enhance.css
+    │   ├── transition.css
     │   └── liquid.css
     ├── js/
-    │   ├── home.js
     │   ├── about.js
     │   ├── content-pages.js
     │   ├── motion.js
