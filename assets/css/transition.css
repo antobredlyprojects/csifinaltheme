@@ -1,0 +1,54 @@
+/* Cross-page fade: the old page stays solid, the new page fades in, the header never moves. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Keep the shared header in place while the page content changes. */
+.site-header.csi-hd {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: csiFadeIn .18s ease-out both;
+}
+
+::view-transition-old(site-header) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes csiFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Fallback for browsers without view transitions. */
+@supports not (view-transition-name: none) {
+  .window-stage,
+  .hero-main {
+    animation: csiStageFade .18s ease-out both;
+  }
+  @keyframes csiStageFade {
+    from { opacity: .6; }
+    to { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+  .window-stage,
+  .hero-main {
+    animation: none;
+  }
+}

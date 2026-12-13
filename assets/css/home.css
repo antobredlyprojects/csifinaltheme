@@ -446,99 +446,6 @@ ul, ol {
   }
 }
 
-/* Optical Meniscus Wavefront Sweep (Sleek Specular Waterline) */
-.transition-meniscus {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.meniscus-glaze {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 150px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(var(--accent-cobalt-rgb), 0.06) 45%,
-    rgba(var(--accent-sky-rgb), 0.14) 88%,
-    transparent 100%
-  );
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-}
-
-.meniscus-edge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 132px;
-  width: 1.5px;
-  background: linear-gradient(
-    180deg,
-    transparent 4%,
-    rgba(var(--accent-sky-rgb), 0.45) 24%,
-    rgba(224, 242, 254, 0.85) 50%,
-    rgba(var(--accent-teal-rgb), 0.45) 76%,
-    transparent 96%
-  );
-  box-shadow: 0 0 18px rgba(var(--accent-sky-rgb), 0.45);
-}
-
-.transition-meniscus.sweep-next {
-  animation: meniscusSweepNext 0.52s var(--ease-fluid) forwards;
-}
-
-.transition-meniscus.sweep-prev {
-  animation: meniscusSweepPrev 0.52s var(--ease-fluid) forwards;
-}
-
-.transition-meniscus.sweep-prev .meniscus-glaze {
-  transform: scaleX(-1);
-}
-
-.transition-meniscus.sweep-prev .meniscus-edge {
-  left: 18px;
-}
-
-@keyframes meniscusSweepNext {
-  0% {
-    opacity: 0;
-    transform: translate3d(100vw, 0, 0);
-  }
-  18% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(-180px, 0, 0);
-  }
-}
-
-@keyframes meniscusSweepPrev {
-  0% {
-    opacity: 0;
-    transform: translate3d(-180px, 0, 0);
-  }
-  18% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(100vw, 0, 0);
-  }
-}
-
 /* Scroll safety inside each individual window (never outer page scroll) */
 .window-scroll-area {
   flex: 1 1 auto;
@@ -2566,22 +2473,6 @@ body[data-active-window="contact"] .tech-ambient-backdrop::after {
 }
 @keyframes identityFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
-/* A slightly more deliberate glass-waterline transition between page views. */
-.transition-meniscus .meniscus-glaze {
-  width: clamp(170px, 18vw, 250px);
-  backdrop-filter: blur(7px) saturate(145%);
-  -webkit-backdrop-filter: blur(7px) saturate(145%);
-  background: linear-gradient(90deg, transparent 0%, rgba(var(--accent-cobalt-rgb), .08) 34%, rgba(var(--accent-sky-rgb), .2) 82%, transparent 100%);
-}
-.transition-meniscus .meniscus-edge {
-  left: clamp(150px, 16vw, 220px);
-  width: 2px;
-  box-shadow: 0 0 24px rgba(var(--accent-sky-rgb), .58), 0 0 55px rgba(var(--accent-teal-rgb), .18);
-}
-.transition-meniscus.sweep-next,
-.transition-meniscus.sweep-prev {
-  animation-duration: .68s;
-}
 .app-window.is-entering-next { animation-duration: .66s; }
 .app-window.is-entering-prev { animation-duration: .66s; }
 .app-window.is-leaving-next,
@@ -2612,27 +2503,6 @@ body[data-active-window="contact"] .tech-ambient-backdrop::after {
 /* Logo images stay invisible until the script gives them a src (no empty boxes) */
 img[data-csi-logo]:not([src]) { visibility: hidden; }
 
-/* Cross-page navigation: keep the same soft optical hand-off between HTML pages. */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root) {
-  animation: csi-page-out 260ms cubic-bezier(.22, 1, .36, 1) both;
-}
-::view-transition-new(root) {
-  animation: csi-page-in 420ms cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes csi-page-out {
-  from { opacity: 1; filter: blur(0); transform: scale(1); }
-  to { opacity: 0; filter: blur(5px); transform: scale(1.012); }
-}
-@keyframes csi-page-in {
-  from { opacity: 0; filter: blur(5px); transform: scale(.988); }
-  to { opacity: 1; filter: blur(0); transform: scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 1ms; }
-}
 
 
 /* CSI VIT Chennai — unified footer and cross-device motion */

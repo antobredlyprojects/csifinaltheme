@@ -32,7 +32,7 @@
     const crawler = new window.WebCrawler({
       mode: "autonomous",
       accent: "cyan",
-      speed: isSmall ? 0.52 : 0.72,
+      speed: isSmall ? 1.04 : 1.44,
       scan: isSmall ? 0.48 : 0.72,
       trail: isSmall ? 24 : 42,
       inset: { top: 104, bottom: 64 },

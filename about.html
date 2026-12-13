@@ -6,7 +6,7 @@
   <title>About — CSI VIT Chennai</title>
   <meta name="description" content="About the Computer Society of India Student Chapter at VIT Chennai.">
   <meta name="theme-color" content="#03060c">
-  <link id="csi-favicon" rel="icon" type="image/webp" href="">
+  <link rel="icon" type="image/webp" href="assets/img/csi-logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -56,14 +56,12 @@
     #win-about .card-body { max-width: 44ch; font-size: .91rem; line-height: 1.7; }
     .site-footer-strip { margin-top: 24px; padding-top: 17px; }
     .window-logo-watermark { opacity: .09; top: 13vh; right: 5vw; width: clamp(190px, 24vw, 300px); height: clamp(190px, 24vw, 300px); }
-    .tech-card { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
     .about-page-glow { position: fixed; width: 360px; height: 360px; border-radius: 50%; pointer-events: none; z-index: 0; background: radial-gradient(circle, rgba(var(--accent-cyan-rgb), .08), transparent 68%); transform: translate(-50%, -50%); opacity: .65; transition: opacity .25s ease; }
     .page-enter .panel-header, .page-enter .about-bento-row, .page-enter .card-grid, .page-enter .site-footer-strip { animation: aboutRise .72s cubic-bezier(.2,.75,.25,1) both; }
     .page-enter .about-bento-row { animation-delay: .1s; }
     .page-enter .card-grid { animation-delay: .19s; }
     .page-enter .site-footer-strip { animation-delay: .28s; }
     @keyframes aboutRise { from { opacity: 0; transform: translateY(22px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
-    .transition-meniscus { pointer-events: none; }
     @media (max-width: 820px) {
       .window-body { padding-top: 24px; }
       .about-bento-row { grid-template-columns: 1fr; }
@@ -108,10 +106,10 @@
   <meta property="og:description" content="About the Computer Society of India student chapter at VIT Chennai.">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="assets/css/header.css">
-  <link rel="stylesheet" href="assets/css/enhance.css">
+  <link rel="stylesheet" href="assets/css/enhance.css"><link rel="stylesheet" href="assets/css/transition.css">
 </head>
 <body class="is-tech-view page-enter" data-active-window="about">
-  <a class="sr-only" href="#title-about">Skip to About content</a>
+  
   <header class="site-header csi-hd" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="CSI VIT Chennai Student Chapter — Home">
@@ -135,15 +133,14 @@
   <main id="window-stage" class="window-stage">
     <div class="about-page-glow" id="about-page-glow" aria-hidden="true"></div>
     <div class="tech-ambient-backdrop" id="tech-ambient-backdrop" aria-hidden="true"><div class="tech-grid-plane"></div><div class="tech-scan-line"></div><canvas id="tech-bg-canvas" class="tech-bg-canvas"></canvas></div>
-<div class="transition-meniscus" id="transition-meniscus" aria-hidden="true"><div class="meniscus-glaze"></div><div class="meniscus-edge"></div></div>
-    <section aria-hidden="false" aria-labelledby="title-about" class="app-window tech-window is-active" data-window="about" id="win-about">
-<img alt="" aria-hidden="true" class="window-logo-watermark" data-csi-logo="true"/>
+<section aria-hidden="false" aria-labelledby="title-about" class="app-window tech-window is-active" data-window="about" id="win-about">
+<img alt="" aria-hidden="true" class="window-logo-watermark" src="assets/img/csi-logo.webp">
 <div class="window-scroll-area">
 <div class="container window-body">
 <header class="panel-header stagger-item" style="--stagger: 0;">
-<p class="panel-eyebrow"><img alt="" aria-hidden="true" class="eyebrow-logo" data-csi-logo="true" height="18" width="18"/><span>01 // The Society</span></p>
+<p class="panel-eyebrow"><img alt="" aria-hidden="true" class="eyebrow-logo" src="assets/img/csi-logo.webp" height="18" width="18"><span>01 // The Society</span></p>
 <div class="title-with-badge">
-<h2 class="panel-title" id="title-about">About CSI VIT Chennai</h2>
+<h1 class="panel-title" id="title-about">About CSI VIT Chennai</h1>
 </div>
 <p class="panel-lead">
               The Computer Society of India student chapter at VIT Chennai unites students across engineering, management, design, and media around <strong>Learn · Build · Collaborate</strong>.
@@ -279,7 +276,7 @@
 
   <script src="assets/js/enhance.js" defer></script>
 
-  <script src="https://cdn.jsdelivr.net/gh/Adityaraj-Gupta-JI/webcrawler-spider@main/webcrawler/webcrawler.bundle.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/Adityaraj-Gupta-JI/webcrawler-spider@564f22387d8f3e564b18070dc1ff0de0e598dd3b/webcrawler/webcrawler.bundle.js" defer></script>
   <script src="assets/js/csi-crawler-init.js" defer></script>
 </body>
 </html>
