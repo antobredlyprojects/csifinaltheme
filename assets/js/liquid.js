@@ -409,13 +409,19 @@
   function startBoot() {
     if (booted) return;
     booted = true;
+    boot();
+  }
+  function startBootAfterPaint() {
+    // Start after the first paint, with a timer as a safety net for hidden tabs,
+    // where animation frames may not run.
     window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(boot);
+      window.requestAnimationFrame(startBoot);
     });
+    window.setTimeout(startBoot, 300);
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startBoot, { once: true });
+    document.addEventListener('DOMContentLoaded', startBootAfterPaint, { once: true });
   } else {
-    startBoot();
+    startBootAfterPaint();
   }
 })();
