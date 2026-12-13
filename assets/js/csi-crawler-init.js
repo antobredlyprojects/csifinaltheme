@@ -7,6 +7,49 @@
   const STORAGE_KEY = "csi-webcrawler-session-v1";
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+  /* One set of crawler settings for each screen size.
+     The bundle reads speed, scan and inset on every frame, so they can change live. */
+  const tuneForViewport = (crawler) => {
+    const width = window.innerWidth;
+    const small = width <= 680;
+    const tiny = width <= 420;
+
+    crawler.o.speed = tiny ? 0.92 : small ? 1.04 : 1.44;
+    crawler.o.scan = small ? 0.48 : 0.72;
+
+    // Start the walk area just under the header, whatever its height is now.
+    const header = document.querySelector(".site-header");
+    const headerHeight = header ? Math.round(header.getBoundingClientRect().height) : 104;
+    crawler.o.inset = {
+      top: clamp(headerHeight + 12, 72, 180),
+      bottom: small ? 48 : 64
+    };
+  };
+
+  /* Keep the spider inside the screen after a resize or a rotation. */
+  const keepOnScreen = (crawler) => {
+    const maxX = document.documentElement.clientWidth - 42;
+    const maxY = document.documentElement.scrollHeight - 80;
+    crawler.x = clamp(crawler.x, 42, Math.max(42, maxX));
+    crawler.y = clamp(crawler.y, 80, Math.max(120, maxY));
+    crawler.gx = crawler.x;
+    crawler.gy = crawler.y;
+    crawler.tg = null;
+  };
+
+  /* The bundle draws at up to 3× pixels. That is heavy on phones, so cap it. */
+  const capPixelRatio = (crawler) => {
+    const baseResize = crawler._resize.bind(crawler);
+    crawler._resize = () => {
+      baseResize();
+      const cap = window.innerWidth <= 680 ? 1.5 : 2.5;
+      if (crawler.dpr <= cap) return;
+      crawler.dpr = cap;
+      crawler.cv.width = (window.innerWidth * cap) | 0;
+      crawler.cv.height = (window.innerHeight * cap) | 0;
+    };
+  };
+
   const readSavedPosition = () => {
     try {
       const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -28,13 +71,12 @@
       ".contact-form-panel", ".csi-lightbox", ".gallery-lightbox"
     ].join(",")).forEach((el) => el.setAttribute("data-crawler-ignore", ""));
 
-    const isSmall = window.matchMedia("(max-width: 680px)").matches;
     const crawler = new window.WebCrawler({
       mode: "autonomous",
       accent: "cyan",
-      speed: isSmall ? 1.04 : 1.44,
-      scan: isSmall ? 0.48 : 0.72,
-      trail: isSmall ? 24 : 42,
+      speed: 1.44,
+      scan: 0.72,
+      trail: 42,
       inset: { top: 104, bottom: 64 },
       respectReducedMotion: true
     });
@@ -69,9 +111,22 @@
       crawler.gy = crawler.y + 92;
     }
 
+    tuneForViewport(crawler);
+    capPixelRatio(crawler);
+
     crawler._kin();
     crawler._snap();
     window.__csiCrawler = crawler;
+
+    // Follow the window when it is resized, rotated or zoomed.
+    let resizeTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        tuneForViewport(crawler);
+        keepOnScreen(crawler);
+      }, 150);
+    }, { passive: true });
 
     // Save on navigation/refresh. sessionStorage is scoped to this tab, so the
     // position follows the visitor through the CSI pages without leaking across tabs.
