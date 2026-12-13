@@ -30,7 +30,6 @@ The pages share the same navigation, visual language, footer and enhancement scr
 - CSS3 for layout, responsive styling, visual effects and animation
 - Vanilla JavaScript for page interactions and enhancements
 - Google Fonts: Inter, Space Grotesk and JetBrains Mono
-- WebCrawler Spider animation, loaded from jsDelivr
 - FormSubmit AJAX endpoint for contact-form delivery
 
 There is no build step, package manager or framework required for the website itself.
@@ -67,7 +66,6 @@ csi-vit-chennai-home-expanded/
     │   ├── enhance.js
     │   ├── liquid.js
     │   ├── contact-form.js
-    │   └── csi-crawler-init.js
     └── img/
         ├── csi-logo.webp
         ├── team/
@@ -191,22 +189,6 @@ The form includes browser-side required-field and email validation, a hidden hon
 
 ---
 
-## 8. WebCrawler Spider
-
-The site integrates the WebCrawler Spider project:
-
-- **Source repository:** https://github.com/Adityaraj-Gupta-JI/webcrawler-spider
-- **CDN bundle:** https://cdn.jsdelivr.net/gh/Adityaraj-Gupta-JI/webcrawler-spider@main/webcrawler/webcrawler.bundle.js
-- **CSI configuration:** `assets/js/csi-crawler-init.js`
-
-The integration is configured for autonomous movement with a restrained cyan accent, reduced scan intensity and reduced-motion support. It is instructed to avoid navigation, form controls, buttons, branding and lightbox areas.
-
-The spider's position and heading are stored in `sessionStorage` so it can resume its position when navigating between the separate HTML pages in the same browser tab, rather than replaying its corner entrance on every page. A new tab has its own session.
-
-The original bundle is loaded from jsDelivr, so an internet connection is required for the crawler animation. If the CDN is unavailable, the rest of the website should remain usable.
-
-The integration is included with the project owner's confirmation that permission to use the crawler code was granted by its author. Retain appropriate attribution if redistributing the integration.
-
 ---
 
 ## 9. Shared enhancements and accessibility
@@ -233,7 +215,6 @@ Some animation and external-font features require an internet connection. Core p
 - [ ] Add Yeshwanth's approved portrait when available.
 - [ ] Complete FormSubmit recipient activation.
 - [ ] Send a live test enquiry and verify receipt at `csi.vitc@gmail.com`.
-- [ ] Confirm the WebCrawler CDN loads on the deployed domain.
 - [ ] Check the custom `404.html` page.
 - [ ] Review the deployed pages for any final content or spelling updates.
 
