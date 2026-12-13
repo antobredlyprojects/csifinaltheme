@@ -1,8 +1,6 @@
 /* CSI VIT Chennai — About page interactions */
 (function () {
   'use strict';
-  var favicon = document.getElementById('csi-favicon');
-
   var body = document.body;
   var header = document.getElementById('site-header');
   var nav = document.getElementById('primary-nav');
@@ -45,6 +43,7 @@
       '.tech-card, .event-feature-card, .upcoming-card, .circuit-node'
     );
     revealTargets.forEach(function (el, index) {
+      if (el.getBoundingClientRect().top < window.innerHeight * .9) return;
       el.classList.add('csi-reveal-pending');
       el.style.setProperty('--csi-reveal-delay', Math.min(index % 4, 3) * 65 + 'ms');
     });
